@@ -53,6 +53,7 @@ export const T = {
     errTitle: 'تعثّر الخيال قليلًا',
     errors: {
       busy: 'الراوي مشغول الآن بحكايات كثيرة. انتظر لحظة ثم حاول مجددًا.',
+      quota: 'نام الراوي الليلة بعد أن حكى قصصًا كثيرة. عُد لاحقًا وسيكون مستعدًا من جديد.',
       rate: 'كتبت قصصًا كثيرة في وقت قصير. استرح دقائق ثم عُد.',
       config: 'خدمة القصص غير متاحة حاليًا. نعتذر، سنعود قريبًا.',
       offline: 'يبدو أن الاتصال بالإنترنت انقطع. تحقق منه ثم حاول مجددًا.',
@@ -104,6 +105,7 @@ export const T = {
     errTitle: 'Imagination stumbled for a moment',
     errors: {
       busy: 'Our storyteller is busy with many tales right now. Wait a moment and try again.',
+      quota: 'Our storyteller has told all the tales it can for today. Please come back later.',
       rate: 'You’ve written many stories in a short time. Rest a few minutes, then come back.',
       config: 'The story service is unavailable at the moment. We’re sorry — we’ll be back soon.',
       offline: 'It looks like you’re offline. Check your connection and try again.',

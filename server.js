@@ -63,7 +63,7 @@ const fail = (res, status, code) => send(res, status, { error: code });
 function aiFailure(res, err) {
   const code = err instanceof AIError ? err.code : 'unavailable';
   if (!(err instanceof AIError)) console.error(err);
-  send(res, code === 'busy' ? 503 : 502, { error: code });
+  send(res, code === 'busy' || code === 'quota' ? 503 : 502, { error: code });
 }
 
 // --- API handlers ---------------------------------------------------------
