@@ -24,6 +24,16 @@ npm start                 # http://localhost:3000
 `.env` is git-ignored. If you deploy behind a corporate/agent HTTPS proxy, run Node with
 `NODE_USE_ENV_PROXY=1` so the built-in `fetch` honours `HTTPS_PROXY`.
 
+## Deploy on Vercel
+
+The repo is Vercel-ready: `public/` is served as static files and `api/story.js` / `api/translate.js`
+run as serverless functions (`vercel.json` allows them up to 300 s, since free models are slow).
+
+1. On vercel.com, choose **Add New → Project** and import this GitHub repository.
+2. Leave Framework Preset as **Other**; no build command is needed.
+3. Under **Environment Variables**, add `OPENROUTER_API_KEY` (and optionally `OPENROUTER_MODEL`).
+4. Click **Deploy**. Every push to `main` then redeploys automatically.
+
 ### About models
 
 The defaults are OpenRouter **free** models, so the site works on an account without credits, but free
@@ -34,7 +44,10 @@ comma-separated, best first). Nothing else needs to change.
 ## How it works
 
 ```
-server.js            Tiny node:http server: static files + POST /api/story, /api/translate
+server.js            Local node:http server: static files + POST /api/story, /api/translate
+api/story.js         Vercel function → lib/api.js
+api/translate.js     Vercel function → lib/api.js
+lib/api.js           Endpoint logic shared by both: validation, rate limit, friendly errors
 lib/openrouter.js    The single OpenRouter integration (fallback models, retries, deadline)
 lib/prompts.js       Mood voices, craft rules, translation prompt, output parser
 public/index.html    One page, four views: home → create → loading → story
