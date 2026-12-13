@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>تخيّل | Ta7’eal</title>
+  <meta name="description" content="كل حكاية تبدأ بخيال — Every story begins with an imagination." />
+  <meta name="theme-color" content="#14110e" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <a href="#/" class="brand" aria-label="Ta7’eal — home">
+      <span class="brand-ar">تخيّل</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-en">Ta7’eal</span>
+    </a>
+    <nav class="masthead-nav">
+      <button class="lang-toggle" id="uiLangToggle" type="button" aria-label="Switch interface language">
+        <span data-lang="ar">ع</span><span aria-hidden="true">/</span><span data-lang="en">EN</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- HOME -------------------------------------------------------- -->
+    <section class="view view-home" data-view="home">
+      <div class="hero">
+        <p class="kicker"><span data-i18n="issue">العدد الليلي</span> · <span id="tonightDate"></span></p>
+        <h1 class="hero-title">
+          <span class="hero-ar" lang="ar" dir="rtl">إلى أين يأخذك خيالك الليلة؟</span>
+          <span class="hero-en" lang="en" dir="ltr">Where would your imagination take you tonight?</span>
+        </h1>
+        <p class="hero-sub" data-i18n="heroSub">اختر مزاجك. أعطنا بضع كلمات. ودع الخيال يكمل الباقي.</p>
+      </div>
+
+      <div class="moods" id="moodGrid" role="radiogroup" aria-labelledby="moodLabel">
+        <p class="section-label" id="moodLabel" data-i18n="chooseMood">اختر مزاج الليلة</p>
+      </div>
+
+      <div class="continue-bar" id="continueBar" aria-live="polite">
+        <p class="continue-note" id="continueNote"></p>
+        <button class="btn btn-primary" id="continueBtn" type="button" disabled>
+          <span data-i18n="continue">تابِع</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- CREATE ------------------------------------------------------ -->
+    <section class="view view-create" data-view="create" hidden>
+      <div class="create-wrap">
+        <div class="create-art" id="createArt" aria-hidden="true"></div>
+        <div class="create-body">
+          <button class="btn-link back" type="button" data-action="home">
+            <svg class="arrow back-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg>
+            <span data-i18n="changeMood">غيّر المزاج</span>
+          </button>
+          <p class="kicker mood-kicker" id="createMoodName"></p>
+          <h2 class="create-title">
+            <span class="hero-ar" lang="ar" dir="rtl">أعطِ خيالك بداية.</span>
+            <span class="hero-en" lang="en" dir="ltr">Give your imagination a starting point.</span>
+          </h2>
+          <p class="create-help" data-i18n="createHelp">شخصية، مكان، شيء، شعور، موقف، كلمات عشوائية، أو فكرة كاملة — اكتب ما يخطر لك.</p>
+
+          <form id="createForm" novalidate>
+            <label class="sr-only" for="promptInput" data-i18n="promptLabel">بداية قصتك</label>
+            <div class="paper">
+              <textarea id="promptInput" rows="5" maxlength="600" required></textarea>
+              <div class="paper-foot">
+                <div class="sparks" id="sparks" aria-label="Ideas"></div>
+                <span class="counter" id="counter">0 / 600</span>
+              </div>
+            </div>
+
+            <fieldset class="story-lang">
+              <legend data-i18n="storyLang">لغة القصة</legend>
+              <div class="seg" id="storyLangSeg"></div>
+            </fieldset>
+
+            <p class="form-error" id="formError" role="alert" hidden></p>
+            <button class="btn btn-primary btn-wide" type="submit" id="createBtn">
+              <span data-i18n="create">اصنع قصتي</span>
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8 2 2M6 18l2-2m8-8 2-2"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOADING / ERROR --------------------------------------------- -->
+    <section class="view view-loading" data-view="loading" hidden aria-live="polite">
+      <div class="loading">
+        <div class="lantern" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <circle class="orbit" cx="100" cy="100" r="78" />
+            <circle class="moon" cx="100" cy="100" r="34" />
+            <circle class="moon-bite" cx="116" cy="90" r="30" />
+            <g class="stars">
+              <circle cx="100" cy="22" r="2.6" /><circle cx="170" cy="120" r="2" /><circle cx="36" cy="140" r="2.2" />
+            </g>
+          </svg>
+        </div>
+        <p class="loading-line" id="loadingLine"></p>
+        <p class="loading-sub" data-i18n="loadingSub">قد يستغرق الأمر دقيقة. القصص الجيدة لا تُستعجَل.</p>
+      </div>
+      <div class="error-card" id="errorCard" hidden role="alert">
+        <p class="error-title" id="errorTitle"></p>
+        <p class="error-text" id="errorText"></p>
+        <div class="error-actions">
+          <button class="btn btn-primary" type="button" id="retryBtn" data-i18n="retry">حاول مجددًا</button>
+          <button class="btn btn-ghost" type="button" data-action="create" data-i18n="editWords">عدّل الكلمات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY ------------------------------------------------------- -->
+    <section class="view view-story" data-view="story" hidden>
+      <div class="story-banner" id="storyBanner" aria-hidden="true"></div>
+      <article class="book" id="book">
+        <header class="book-head">
+          <div class="plate" id="storyPlate" aria-hidden="true"></div>
+          <p class="kicker mood-tag" id="storyMood"></p>
+          <h2 class="book-title" id="storyTitle"></h2>
+          <div class="ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+        </header>
+
+        <div class="version-switch" id="versionSwitch" hidden role="tablist"></div>
+
+        <div class="book-text" id="storyText"></div>
+        <div class="ornament end" aria-hidden="true"><span></span><i>☾</i><span></span></div>
+      </article>
+
+      <!-- Translate panel -->
+      <div class="panel translate-panel" id="translatePanel" hidden>
+        <p class="panel-label"><span data-i18n="originalLang">لغة القصة الأصلية:</span> <strong id="originalLangName"></strong></p>
+        <p class="panel-label" data-i18n="translateTo">ترجمها إلى:</p>
+        <div class="seg" id="translateSeg"></div>
+        <p class="panel-status" id="translateStatus" role="status"></p>
+      </div>
+
+      <!-- Audio player -->
+      <div class="player" id="player" aria-label="Narration">
+        <div class="player-main">
+          <button class="play-btn" id="playBtn" type="button" aria-label="Play">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          </button>
+          <div class="player-info">
+            <span class="player-title" id="playerLabel" data-i18n="listen">استمع إلى قصتي</span>
+            <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+          </div>
+          <button class="icon-btn" id="stopBtn" type="button" aria-label="Stop" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg>
+          </button>
+          <button class="icon-btn" id="playerSettingsBtn" type="button" aria-expanded="false" aria-controls="playerSettings" aria-label="Voice settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h4m4 0h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          </button>
+        </div>
+        <div class="player-settings" id="playerSettings" hidden>
+          <label><span data-i18n="speed">السرعة</span>
+            <select id="rateSelect">
+              <option value="0.75">0.75×</option><option value="0.9">0.9×</option>
+              <option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option>
+            </select>
+          </label>
+          <label id="genderWrap" hidden><span data-i18n="voiceType">نوع الصوت</span>
+            <select id="genderSelect"></select>
+          </label>
+          <label class="grow"><span data-i18n="voice">الصوت</span>
+            <select id="voiceSelect"></select>
+          </label>
+          <p class="player-note" id="voiceNote"></p>
+        </div>
+      </div>
+
+      <div class="story-actions">
+        <button class="btn btn-ghost" type="button" id="translateBtn" aria-expanded="false" aria-controls="translatePanel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c.6 3.4 3 6.2 6 7.5M11 5c-.8 4-3.5 7-7 8.5M13 21l4-10 4 10m-6.8-3.5h5.6"/></svg>
+          <span data-i18n="translate">ترجم قصتي</span>
+        </button>
+        <button class="btn btn-ghost" type="button" data-action="create">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span data-i18n="another">اصنع قصة أخرى</span>
+        </button>
+        <button class="btn btn-ghost" type="button" data-action="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>
+          <span data-i18n="home">العودة للرئيسية</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p class="tagline"><span lang="ar">كل حكاية تبدأ بخيال.</span> <span class="dot">·</span> <span lang="en" dir="ltr">Every story begins with an imagination.</span></p>
+    <p class="signature" dir="ltr">developed by HMM</p>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
