@@ -36,10 +36,10 @@ run as serverless functions (`vercel.json` allows them up to 300 s, since free m
 
 ### About models
 
-The defaults are OpenRouter **free** models, so the site works on an account without credits, but free
-models are rate-limited upstream and can be slow (30–80 s). Once your account has credits, set
-`OPENROUTER_MODEL` to one or more faster, stronger paid models (any ID from openrouter.ai/models,
-comma-separated, best first). Nothing else needs to change.
+By default the app uses fast paid models (`anthropic/claude-haiku-5.5`, then `google/gemini-3.8-flash`),
+which return a story in seconds for about a tenth of a cent, and falls back to a free model last. This needs
+OpenRouter credits and a regular **API key** (not a Management/Provisioning key). Set `OPENROUTER_MODEL`
+(comma-separated, best first) to choose others from openrouter.ai/models.
 
 ## How it works
 
